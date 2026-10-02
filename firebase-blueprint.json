@@ -1,0 +1,176 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with EV owner or system administrator role",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 150 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "maxLength": 50 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "evId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "EVProfile": {
+      "title": "EVProfile",
+      "description": "Electric vehicle battery capacity, SOC levels, and charging parameters",
+      "type": "object",
+      "properties": {
+        "evId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "vehicleName": { "type": "string", "maxLength": 100 },
+        "batteryCapacity": { "type": "number" },
+        "currentSOC": { "type": "number" },
+        "targetSOC": { "type": "number" },
+        "maxChargingPower": { "type": "number" },
+        "chargerType": { "type": "string", "maxLength": 50 },
+        "batteryVoltage": { "type": "number" },
+        "preferredChargingTime": { "type": "string", "maxLength": 20 },
+        "requiredDepartureTime": { "type": "string", "maxLength": 20 },
+        "chargingUrgency": { "type": "string", "enum": ["low", "normal", "high", "urgent"] },
+        "updatedAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["evId", "userId", "vehicleName", "batteryCapacity", "currentSOC", "targetSOC"]
+    },
+    "ChargingStation": {
+      "title": "ChargingStation",
+      "description": "Public or private EV charging station with real-time slot and renewable metrics",
+      "type": "object",
+      "properties": {
+        "stationId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 150 },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "address": { "type": "string", "maxLength": 250 },
+        "city": { "type": "string", "maxLength": 100 },
+        "chargerTypes": { "type": "string", "maxLength": 150 },
+        "totalSlots": { "type": "number" },
+        "availableSlots": { "type": "number" },
+        "chargingPower": { "type": "number" },
+        "pricePerKwh": { "type": "number" },
+        "rating": { "type": "number" },
+        "operatingHours": { "type": "string", "maxLength": 50 },
+        "renewablePercentage": { "type": "number" },
+        "estimatedWaitingTime": { "type": "number" },
+        "status": { "type": "string", "enum": ["Available", "Busy", "Maintenance", "Offline"] },
+        "amenities": { "type": "string", "maxLength": 300 },
+        "isDemo": { "type": "boolean" }
+      },
+      "required": ["stationId", "name", "latitude", "longitude", "totalSlots", "availableSlots", "chargingPower", "pricePerKwh", "status"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "EV charging slot reservation by registered user",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 100 },
+        "userEmail": { "type": "string", "maxLength": 150 },
+        "evId": { "type": "string", "maxLength": 128 },
+        "stationId": { "type": "string", "maxLength": 128 },
+        "stationName": { "type": "string", "maxLength": 150 },
+        "chargerType": { "type": "string", "maxLength": 50 },
+        "date": { "type": "string", "maxLength": 20 },
+        "startTime": { "type": "string", "maxLength": 20 },
+        "endTime": { "type": "string", "maxLength": 20 },
+        "estimatedEnergy": { "type": "number" },
+        "estimatedCost": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Active", "Completed", "Cancelled"] },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["bookingId", "userId", "stationId", "date", "startTime", "endTime", "status"]
+    },
+    "ChargingSession": {
+      "title": "ChargingSession",
+      "description": "Completed or recorded charging session for user vehicle",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "evId": { "type": "string", "maxLength": 128 },
+        "stationId": { "type": "string", "maxLength": 128 },
+        "stationName": { "type": "string", "maxLength": 150 },
+        "startTime": { "type": "string", "maxLength": 50 },
+        "endTime": { "type": "string", "maxLength": 50 },
+        "initialSOC": { "type": "number" },
+        "finalSOC": { "type": "number" },
+        "energyConsumed": { "type": "number" },
+        "cost": { "type": "number" },
+        "chargerType": { "type": "string", "maxLength": 50 },
+        "isSimulation": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["sessionId", "userId", "energyConsumed", "cost", "chargerType"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app system and charging notification",
+      "type": "object",
+      "properties": {
+        "notificationId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 150 },
+        "message": { "type": "string", "maxLength": 500 },
+        "type": { "type": "string", "enum": ["info", "success", "warning", "schedule"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["notificationId", "userId", "title", "message", "read"]
+    },
+    "GridData": {
+      "title": "GridData",
+      "description": "Hourly grid load, electricity price, and renewable availability profile",
+      "type": "object",
+      "properties": {
+        "recordId": { "type": "string", "maxLength": 64 },
+        "hour": { "type": "number" },
+        "totalDemandMw": { "type": "number" },
+        "baseDemandMw": { "type": "number" },
+        "evDemandImmediateMw": { "type": "number" },
+        "evDemandSmartMw": { "type": "number" },
+        "solarMw": { "type": "number" },
+        "windMw": { "type": "number" },
+        "electricityPriceKwh": { "type": "number" },
+        "gridStatus": { "type": "string", "maxLength": 50 },
+        "updatedAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["recordId", "hour", "totalDemandMw", "electricityPriceKwh"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "UserProfile",
+      "description": "Individual user profile records"
+    },
+    "/evProfiles/{evId}": {
+      "schema": "EVProfile",
+      "description": "EV technical characteristics and battery settings"
+    },
+    "/chargingStations/{stationId}": {
+      "schema": "ChargingStation",
+      "description": "Catalog of public and smart charging stations"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "EV charging reservation records"
+    },
+    "/chargingSessions/{sessionId}": {
+      "schema": "ChargingSession",
+      "description": "Historical and simulated charging records"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "In-app notifications for bookings and battery updates"
+    },
+    "/gridData/{recordId}": {
+      "schema": "GridData",
+      "description": "24-hour grid demand and pricing profiles"
+    }
+  }
+}

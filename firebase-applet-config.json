@@ -1,0 +1,12 @@
+{
+  "projectId": "smartcharge-ai",
+  "appId": "1:709985856212:web:75d8a2d520239a73cae941",
+  "apiKey": "AIzaSyDbTVVPCgpkA_z6dVdIwgpZSrThR8GsWd0",
+  "authDomain": "smartcharge-ai.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-5d62c80b-7869-4252-acec-311b2ce6c26f",
+  "storageBucket": "smartcharge-ai.firebasestorage.app",
+  "messagingSenderId": "709985856212",
+  "measurementId": "",
+  "oAuthClientId": "709985856212-qgt3rs37q7rl8srpk7rm3actfhcnpl3q.apps.googleusercontent.com",
+  "recaptchaSiteKey": ""
+}
