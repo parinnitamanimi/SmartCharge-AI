@@ -1,19 +1,16 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { getFirestore, doc, getDocFromServer } from 'firebase/firestore';
-import rawConfig from '../../firebase-applet-config.json';
 
-// Resolve configuration strictly using VITE_FIREBASE_* environment variables with fallback to config file
-const env = import.meta.env;
-
+// Resolve configuration strictly using direct import.meta.env references for Vite build static replacement
 export const firebaseConfig = {
-  apiKey: env.VITE_FIREBASE_API_KEY || rawConfig.apiKey,
-  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN || rawConfig.authDomain || 'smartcharge-ai.firebaseapp.com',
-  projectId: env.VITE_FIREBASE_PROJECT_ID || rawConfig.projectId || 'smartcharge-ai',
-  storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET || rawConfig.storageBucket || 'smartcharge-ai.firebasestorage.app',
-  messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID || rawConfig.messagingSenderId,
-  appId: env.VITE_FIREBASE_APP_ID || rawConfig.appId,
-  firestoreDatabaseId: env.VITE_FIREBASE_FIRESTORE_DATABASE_ID || (rawConfig as { firestoreDatabaseId?: string }).firestoreDatabaseId,
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || 'AIzaSyCfNlee7Z4_C_7bVPabXmAiOOOxwYVteqI',
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || 'smartcharge-ai.firebaseapp.com',
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || 'smartcharge-ai',
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || 'smartcharge-ai.firebasestorage.app',
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '870044071728',
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || '1:870044071728:web:dddf45a636b3a38babbaf5',
+  firestoreDatabaseId: import.meta.env.VITE_FIREBASE_FIRESTORE_DATABASE_ID || '(default)',
 };
 
 // Log resolved project config in development for verification
@@ -22,11 +19,10 @@ if (import.meta.env.DEV) {
     projectId: firebaseConfig.projectId,
     authDomain: firebaseConfig.authDomain,
     appId: firebaseConfig.appId,
-    usingEnvVars: Boolean(env.VITE_FIREBASE_PROJECT_ID),
   });
 }
 
-// Initialize Firebase App
+// Initialize Firebase App strictly once for smartcharge-ai
 export const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
 
 // Initialize Firebase Auth explicitly created from that app instance
@@ -38,8 +34,10 @@ googleProvider.setCustomParameters({
   prompt: 'select_account',
 });
 
-// Initialize Firestore with specific database ID if configured
-const firestoreDbId = firebaseConfig.firestoreDatabaseId;
+// Initialize Firestore
+const firestoreDbId = firebaseConfig.firestoreDatabaseId && firebaseConfig.firestoreDatabaseId !== '(default)'
+  ? firebaseConfig.firestoreDatabaseId
+  : undefined;
 export const db = firestoreDbId ? getFirestore(app, firestoreDbId) : getFirestore(app);
 
 export const DEFAULT_ADMIN_EMAIL = 'parinnita.manimi@gmail.com';
