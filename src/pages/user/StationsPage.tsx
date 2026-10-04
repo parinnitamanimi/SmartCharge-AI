@@ -517,58 +517,7 @@ export const StationsPage: React.FC<StationsPageProps> = ({ onNavigate }) => {
                         </span>
                       </div>
 
-                      {/* Station Cost & Charging Estimate when selected */}
-                    {isSelected && (
-                      <div className="mt-3 p-3.5 rounded-xl bg-slate-900 border border-cyan-500/30 space-y-2 text-xs font-mono">
-                        <div className="flex items-center justify-between text-slate-300 font-sans font-bold">
-                          <span className="flex items-center gap-1.5 text-cyan-400">
-                            <Sparkles className="w-3.5 h-3.5" />
-                            <span>Station Cost &amp; Energy Estimate</span>
-                          </span>
-                          <span className="text-[10px] text-slate-400 font-mono">
-                            {evProfile ? evProfile.vehicleName : 'Default 40.5 kWh'}
-                          </span>
-                        </div>
-
-                        {evProfile ? (
-                          (() => {
-                            const reqKwh = Number(
-                              ((evProfile.batteryCapacity * Math.max(0, (evProfile.targetSOC || 90) - evProfile.currentSOC)) / 100).toFixed(1)
-                            );
-                            const estCost = Math.round(reqKwh * station.pricePerKwh);
-                            const effectivePower = Math.min(station.chargingPower, evProfile.maxChargingPower || station.chargingPower);
-                            const estMins = Math.round((reqKwh / (effectivePower || 50)) * 60);
-
-                            return (
-                              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-[11px]">
-                                <div>
-                                  <span className="text-slate-400 block text-[10px]">Energy Required:</span>
-                                  <span className="text-cyan-300 font-bold">{reqKwh} kWh</span>
-                                </div>
-                                <div>
-                                  <span className="text-slate-400 block text-[10px]">Price per kWh:</span>
-                                  <span className="text-white font-bold">₹{station.pricePerKwh}</span>
-                                </div>
-                                <div>
-                                  <span className="text-slate-400 block text-[10px]">Est. Duration:</span>
-                                  <span className="text-slate-200 font-bold">{estMins} mins</span>
-                                </div>
-                                <div>
-                                  <span className="text-slate-400 block text-[10px]">Total Est. Cost:</span>
-                                  <span className="text-emerald-400 font-bold text-xs">₹{estCost}</span>
-                                </div>
-                              </div>
-                            );
-                          })()
-                        ) : (
-                          <div className="text-[11px] text-slate-400 italic">
-                            Configure your EV Profile to calculate exact energy requirement and cost for this station.
-                          </div>
-                        )}
-                      </div>
-                    )}
-
-                    {/* Action Buttons */}
+                      {/* Action Buttons */}
                       <div className="flex items-center gap-2">
                         <button
                           onClick={(e) => {

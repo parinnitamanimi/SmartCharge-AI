@@ -4,12 +4,19 @@ import {
   BatteryCharging,
   MapPin,
   CalendarClock,
+  Calculator,
   CalendarCheck,
   Zap,
   History,
+  Activity,
+  Bell,
+  User,
   Shield,
   Users,
-  Activity,
+  Settings,
+  Flame,
+  LogOut,
+  Sparkles,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -26,22 +33,35 @@ export const Sidebar: React.FC<SidebarProps> = ({
   isOpen,
   onClose,
 }) => {
-  const { isAdmin } = useAuth();
+  const { isAdmin, logout } = useAuth();
 
   const handleNav = (route: string) => {
     onNavigate(route);
     onClose();
   };
 
-  // Exactly the 7 items requested in exact order
   const userNavItems = [
     { label: 'Dashboard', icon: LayoutDashboard, route: '/dashboard' },
     { label: 'My EV', icon: BatteryCharging, route: '/ev-profile' },
     { label: 'Find Stations', icon: MapPin, route: '/stations' },
-    { label: 'Smart Scheduler', icon: CalendarClock, route: '/smart-scheduler' },
+    {
+      label: 'Smart Scheduler',
+      icon: CalendarClock,
+      route: '/smart-scheduler',
+      highlight: true,
+    },
+    { label: 'Cost Calculator', icon: Calculator, route: '/cost-calculator' },
     { label: 'Book Charging', icon: CalendarCheck, route: '/bookings' },
-    { label: 'Charging Simulation', icon: Zap, route: '/charging' },
+    {
+      label: 'Charging Simulation',
+      icon: Zap,
+      route: '/charging',
+      badge: 'CC-CV',
+    },
     { label: 'Charging History', icon: History, route: '/history' },
+    { label: 'Grid Analytics', icon: Activity, route: '/grid-analytics' },
+    { label: 'Notifications', icon: Bell, route: '/notifications' },
+    { label: 'Profile', icon: User, route: '/profile' },
   ];
 
   const adminNavItems = [
@@ -69,16 +89,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
         } overflow-y-auto`}
       >
         <div className="space-y-6">
-          {/* Brand Subtitle Header */}
-          <div className="px-3 pt-1">
-            <h2 className="text-xs font-extrabold uppercase tracking-widest text-white">
-              SmartCharge AI
-            </h2>
-            <p className="text-[10px] text-cyan-400 font-medium">
-              Intelligent EV Charging
-            </p>
-          </div>
-
           {/* EV User Navigation */}
           <div>
             <div className="px-3 mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
@@ -107,8 +117,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       <span>{item.label}</span>
                     </div>
 
-                    {isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                    {item.highlight && (
+                      <span className="flex h-2 w-2 relative">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+                      </span>
+                    )}
+
+                    {item.badge && (
+                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                        {item.badge}
+                      </span>
                     )}
                   </button>
                 );
@@ -116,9 +135,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </nav>
           </div>
 
-          {/* Admin Operations Section (Only shown if authorized admin) */}
+          {/* Admin Navigation */}
           {isAdmin && (
-            <div className="pt-3 border-t border-slate-800/80">
+            <div className="pt-2 border-t border-slate-800">
               <div className="px-3 mb-2 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-emerald-400">
                 <span>Admin Operations</span>
                 <Shield className="w-3 h-3" />
@@ -151,11 +170,28 @@ export const Sidebar: React.FC<SidebarProps> = ({
           )}
         </div>
 
-        {/* Minimal Footer */}
-        <div className="pt-4 border-t border-slate-800/60 text-center">
-          <p className="text-[10px] text-slate-600 font-mono">
-            SmartCharge AI Platform v2.4
-          </p>
+        {/* Bottom Section */}
+        <div className="pt-4 border-t border-slate-800/80 space-y-3">
+          <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+            <div className="flex items-center gap-2 text-cyan-400 text-xs font-bold mb-1">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>ICIMA-2026 Paper</span>
+            </div>
+            <p className="text-[11px] text-slate-400 leading-tight">
+              Dynamic peak shaving & multi-objective charging algorithms.
+            </p>
+          </div>
+
+          <button
+            onClick={async () => {
+              await logout();
+              handleNav('/login');
+            }}
+            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+          >
+            <LogOut className="w-4 h-4" />
+            <span>Sign Out</span>
+          </button>
         </div>
       </aside>
     </>

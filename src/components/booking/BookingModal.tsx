@@ -249,24 +249,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           </div>
 
           {/* Telemetry Summary Estimate */}
-          <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 text-xs space-y-1.5 font-mono">
+          <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 text-xs space-y-1">
             <div className="flex justify-between text-slate-400">
-              <span>Energy Required (SOC {currentSoc}% → {targetSoc}%):</span>
-              <span className="text-cyan-300 font-semibold">{energyKwh} kWh</span>
+              <span>Required Energy (SOC {currentSoc}% → {targetSoc}%):</span>
+              <span className="font-mono text-cyan-300 font-semibold">{energyKwh} kWh</span>
             </div>
             <div className="flex justify-between text-slate-400">
-              <span>Price per kWh:</span>
-              <span className="text-slate-200">₹{station.pricePerKwh}/kWh</span>
-            </div>
-            <div className="flex justify-between text-slate-400">
-              <span>Estimated Duration:</span>
-              <span className="text-slate-200 font-semibold">
-                {Math.round((energyKwh / (station.chargingPower || 50)) * 60)} mins
-              </span>
-            </div>
-            <div className="flex justify-between text-slate-300 pt-1.5 border-t border-slate-800 font-bold">
-              <span>Total Estimated Cost:</span>
-              <span className="text-emerald-400 text-sm">₹{estimatedCost}</span>
+              <span>Estimated Session Charge:</span>
+              <span className="font-mono text-emerald-400 font-bold">₹{estimatedCost}</span>
             </div>
           </div>
 
