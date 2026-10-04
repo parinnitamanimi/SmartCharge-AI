@@ -501,6 +501,45 @@ export const StationsPage: React.FC<StationsPageProps> = ({ onNavigate }) => {
                       </div>
                     </div>
 
+                    {/* Cost Calculator / Charging Estimation Breakdown */}
+                    {isSelected && (
+                      <div className="p-3 my-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/30 text-xs space-y-2 animate-in fade-in duration-150">
+                        <div className="flex items-center justify-between pb-1.5 border-b border-slate-800 text-white font-semibold">
+                          <span className="flex items-center gap-1.5 text-cyan-300">
+                            <Sparkles className="w-3.5 h-3.5" />
+                            <span>Estimated Charging Cost &amp; Energy</span>
+                          </span>
+                          <span className="text-[10px] text-slate-400 font-mono">
+                            {evProfile?.vehicleName || 'Standard EV'} (SOC {evProfile?.currentSOC || 35}% → {evProfile?.targetSOC || 90}%)
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                          <div>
+                            <span className="text-slate-400 block text-[9px] uppercase">Energy Required</span>
+                            <span className="font-mono font-bold text-cyan-300">
+                              {Number((((evProfile?.batteryCapacity || 40.5) * ((evProfile?.targetSOC || 90) - (evProfile?.currentSOC || 35))) / 100).toFixed(1))} kWh
+                            </span>
+                          </div>
+                          <div>
+                            <span className="text-slate-400 block text-[9px] uppercase">Price per kWh</span>
+                            <span className="font-mono font-bold text-white">₹{station.pricePerKwh}</span>
+                          </div>
+                          <div>
+                            <span className="text-slate-400 block text-[9px] uppercase">Est. Duration</span>
+                            <span className="font-mono font-bold text-slate-200">
+                              ~{Math.round(((((evProfile?.batteryCapacity || 40.5) * ((evProfile?.targetSOC || 90) - (evProfile?.currentSOC || 35))) / 100) / (station.chargingPower || 50)) * 60)} mins
+                            </span>
+                          </div>
+                          <div>
+                            <span className="text-slate-400 block text-[9px] uppercase">Total Estimated Cost</span>
+                            <span className="font-mono font-bold text-emerald-400">
+                              ₹{Math.round((((evProfile?.batteryCapacity || 40.5) * ((evProfile?.targetSOC || 90) - (evProfile?.currentSOC || 35))) / 100) * station.pricePerKwh)}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
                     {/* Charger Types & Renewable share */}
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/60 text-xs">
                       <div className="flex flex-wrap items-center gap-1.5">

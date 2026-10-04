@@ -63,6 +63,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const targetSoc = evProfile?.targetSOC || 90;
   const energyKwh = calculateRequiredEnergy(batteryCap, currentSoc, targetSoc);
   const estimatedCost = calculateChargingCost(energyKwh, station.pricePerKwh);
+  const durationMinutes = Math.round((energyKwh / (station.chargingPower || 50)) * 60);
+  const durationFormatted =
+    durationMinutes >= 60
+      ? `${Math.floor(durationMinutes / 60)}h ${durationMinutes % 60}m`
+      : `${durationMinutes}m`;
 
   const handleBook = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -248,15 +253,33 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             </div>
           </div>
 
-          {/* Telemetry Summary Estimate */}
-          <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 text-xs space-y-1">
-            <div className="flex justify-between text-slate-400">
-              <span>Required Energy (SOC {currentSoc}% → {targetSoc}%):</span>
-              <span className="font-mono text-cyan-300 font-semibold">{energyKwh} kWh</span>
+          {/* Telemetry & Cost Estimation Summary */}
+          <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-xs space-y-2.5">
+            <div className="flex items-center justify-between pb-2 border-b border-slate-800 text-white font-semibold">
+              <span>Cost &amp; Charging Breakdown</span>
+              <span className="text-[10px] text-cyan-400 font-mono">SOC {currentSoc}% → {targetSoc}%</span>
             </div>
-            <div className="flex justify-between text-slate-400">
-              <span>Estimated Session Charge:</span>
-              <span className="font-mono text-emerald-400 font-bold">₹{estimatedCost}</span>
+            <div className="grid grid-cols-2 gap-2 text-[11px]">
+              <div className="flex justify-between text-slate-400">
+                <span>Energy Required:</span>
+                <span className="font-mono text-cyan-300 font-semibold">{energyKwh} kWh</span>
+              </div>
+              <div className="flex justify-between text-slate-400">
+                <span>Price per kWh:</span>
+                <span className="font-mono text-slate-200 font-semibold">₹{station.pricePerKwh}</span>
+              </div>
+              <div className="flex justify-between text-slate-400">
+                <span>Est. Charging Duration:</span>
+                <span className="font-mono text-slate-200 font-semibold">~{durationFormatted}</span>
+              </div>
+              <div className="flex justify-between text-slate-400">
+                <span>Estimated Charging Cost:</span>
+                <span className="font-mono text-emerald-400 font-bold">₹{estimatedCost}</span>
+              </div>
+            </div>
+            <div className="pt-2 border-t border-slate-800 flex justify-between items-center text-xs">
+              <span className="font-bold text-white uppercase text-[10px]">Total Estimated Cost:</span>
+              <span className="font-mono text-base font-extrabold text-emerald-400">₹{estimatedCost}</span>
             </div>
           </div>
 

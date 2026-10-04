@@ -4,19 +4,13 @@ import {
   BatteryCharging,
   MapPin,
   CalendarClock,
-  Calculator,
   CalendarCheck,
   Zap,
   History,
-  Activity,
-  Bell,
-  User,
   Shield,
   Users,
-  Settings,
-  Flame,
-  LogOut,
-  Sparkles,
+  Activity,
+  ZapOff,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -33,13 +27,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
   isOpen,
   onClose,
 }) => {
-  const { isAdmin, logout } = useAuth();
+  const { isAdmin } = useAuth();
 
   const handleNav = (route: string) => {
     onNavigate(route);
     onClose();
   };
 
+  // The 7 exact User Experience items in required order
   const userNavItems = [
     { label: 'Dashboard', icon: LayoutDashboard, route: '/dashboard' },
     { label: 'My EV', icon: BatteryCharging, route: '/ev-profile' },
@@ -50,7 +45,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
       route: '/smart-scheduler',
       highlight: true,
     },
-    { label: 'Cost Calculator', icon: Calculator, route: '/cost-calculator' },
     { label: 'Book Charging', icon: CalendarCheck, route: '/bookings' },
     {
       label: 'Charging Simulation',
@@ -59,9 +53,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
       badge: 'CC-CV',
     },
     { label: 'Charging History', icon: History, route: '/history' },
-    { label: 'Grid Analytics', icon: Activity, route: '/grid-analytics' },
-    { label: 'Notifications', icon: Bell, route: '/notifications' },
-    { label: 'Profile', icon: User, route: '/profile' },
   ];
 
   const adminNavItems = [
@@ -82,14 +73,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
         />
       )}
 
-      {/* Sidebar container */}
+      {/* Clean Sidebar Container */}
       <aside
         className={`fixed top-16 bottom-0 left-0 z-40 w-64 border-r border-slate-800 bg-slate-950/95 backdrop-blur-md p-4 flex flex-col justify-between transition-transform duration-300 ease-in-out lg:translate-x-0 ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         } overflow-y-auto`}
       >
-        <div className="space-y-6">
-          {/* EV User Navigation */}
+        <div className="space-y-5">
+          {/* Sidebar Brand Header */}
+          <div className="px-3 pt-1 pb-3 border-b border-slate-900">
+            <div className="font-extrabold text-sm tracking-tight text-white flex items-center gap-1.5">
+              <span>SMARTCHARGE</span>
+              <span className="text-cyan-400">AI</span>
+            </div>
+            <p className="text-[11px] text-slate-400 font-medium">Intelligent EV Charging</p>
+          </div>
+
+          {/* User Experience Navigation (Exact 7 items in order) */}
           <div>
             <div className="px-3 mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
               User Experience
@@ -135,9 +135,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </nav>
           </div>
 
-          {/* Admin Navigation */}
+          {/* Optional Admin Operations Navigation for Admins */}
           {isAdmin && (
-            <div className="pt-2 border-t border-slate-800">
+            <div className="pt-3 border-t border-slate-900">
               <div className="px-3 mb-2 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-emerald-400">
                 <span>Admin Operations</span>
                 <Shield className="w-3 h-3" />
@@ -150,9 +150,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     <button
                       key={item.route}
                       onClick={() => handleNav(item.route)}
-                      className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all ${
+                      className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-all ${
                         isActive
-                          ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shadow-sm shadow-emerald-950/40'
+                          ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
                           : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900 border border-transparent'
                       }`}
                     >
@@ -170,28 +170,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
           )}
         </div>
 
-        {/* Bottom Section */}
-        <div className="pt-4 border-t border-slate-800/80 space-y-3">
-          <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-            <div className="flex items-center gap-2 text-cyan-400 text-xs font-bold mb-1">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>ICIMA-2026 Paper</span>
-            </div>
-            <p className="text-[11px] text-slate-400 leading-tight">
-              Dynamic peak shaving & multi-objective charging algorithms.
-            </p>
+        {/* Discreet Research Basis Note (Non-intrusive reference) */}
+        <div className="pt-4 pb-1 border-t border-slate-900">
+          <div className="px-3 py-2 rounded-xl bg-slate-900/40 border border-slate-900 text-[10px] text-slate-400 leading-relaxed">
+            <span className="font-semibold text-slate-300 block mb-0.5">Research Basis</span>
+            SmartCharge AI is inspired by the smart EV charging and scheduling concepts discussed in the IEEE ICIMA-2026 base paper.
           </div>
-
-          <button
-            onClick={async () => {
-              await logout();
-              handleNav('/login');
-            }}
-            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-colors"
-          >
-            <LogOut className="w-4 h-4" />
-            <span>Sign Out</span>
-          </button>
         </div>
       </aside>
     </>
