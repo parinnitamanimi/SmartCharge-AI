@@ -37,7 +37,6 @@ import {
   extractRawChargingFeatures,
   predictWithTrainedModelAPI,
 } from '../../services/mlChargingPredictor';
-import { MLArchitectureNotice } from '../../components/common/MLArchitectureNotice';
 import { BookingModal } from '../../components/booking/BookingModal';
 import { INITIAL_DEMO_STATIONS, INITIAL_GRID_24H_DATA } from '../../services/demoData';
 import { MLPredictionPanel } from '../../components/scheduler/MLPredictionPanel';
@@ -302,8 +301,6 @@ export const SmartSchedulerPage: React.FC<SmartSchedulerPageProps> = ({ onNaviga
           <span>Book Recommended Schedule</span>
         </button>
       </div>
-
-      <MLArchitectureNotice />
 
       {/* Input Parameters Control Bar */}
       <div className="glass-panel p-5 rounded-2xl border border-slate-800 space-y-4">
