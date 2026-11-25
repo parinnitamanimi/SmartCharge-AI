@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
   Zap,
-  MapPin,
-  CalendarClock,
   Activity,
   ArrowRight,
   TrendingDown,
@@ -274,77 +272,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
             </div>
           )}
         </div>
-      </div>
-
-      {/* 2. QUICK ACTIONS (Four buttons) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <button
-          onClick={() => onNavigate('/stations')}
-          className="p-4 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 hover:border-cyan-500/40 text-left transition-all group flex flex-col justify-between space-y-3"
-        >
-          <div className="p-2.5 rounded-lg bg-cyan-500/10 text-cyan-400 w-fit group-hover:scale-105 transition-transform">
-            <MapPin className="w-5 h-5" />
-          </div>
-          <div>
-            <span className="font-bold text-sm text-white block group-hover:text-cyan-300 transition-colors">
-              Find Station
-            </span>
-            <span className="text-xs text-slate-400">
-              Locate nearby GPS-ranked charging hubs
-            </span>
-          </div>
-        </button>
-
-        <button
-          onClick={() => onNavigate('/smart-scheduler')}
-          className="p-4 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 hover:border-emerald-500/40 text-left transition-all group flex flex-col justify-between space-y-3"
-        >
-          <div className="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-400 w-fit group-hover:scale-105 transition-transform">
-            <CalendarClock className="w-5 h-5" />
-          </div>
-          <div>
-            <span className="font-bold text-sm text-white block group-hover:text-emerald-300 transition-colors">
-              Smart Scheduler
-            </span>
-            <span className="text-xs text-slate-400">
-              Optimize charging for off-peak green tariffs
-            </span>
-          </div>
-        </button>
-
-        <button
-          onClick={() => onNavigate('/bookings')}
-          className="p-4 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 hover:border-purple-500/40 text-left transition-all group flex flex-col justify-between space-y-3"
-        >
-          <div className="p-2.5 rounded-lg bg-purple-500/10 text-purple-400 w-fit group-hover:scale-105 transition-transform">
-            <CalendarCheck className="w-5 h-5" />
-          </div>
-          <div>
-            <span className="font-bold text-sm text-white block group-hover:text-purple-300 transition-colors">
-              Book Charging
-            </span>
-            <span className="text-xs text-slate-400">
-              Reserve an active charging slot
-            </span>
-          </div>
-        </button>
-
-        <button
-          onClick={() => onNavigate('/charging')}
-          className="p-4 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 hover:border-cyan-500/40 text-left transition-all group flex flex-col justify-between space-y-3"
-        >
-          <div className="p-2.5 rounded-lg bg-gradient-to-r from-cyan-500/20 to-blue-500/20 text-cyan-300 w-fit group-hover:scale-105 transition-transform">
-            <Play className="w-5 h-5" />
-          </div>
-          <div>
-            <span className="font-bold text-sm text-white block group-hover:text-cyan-300 transition-colors">
-              Charging Simulation
-            </span>
-            <span className="text-xs text-slate-400">
-              Simulate CC-CV lithium-ion profile
-            </span>
-          </div>
-        </button>
       </div>
 
       {/* 3. AI SMART CHARGING RECOMMENDATION */}
