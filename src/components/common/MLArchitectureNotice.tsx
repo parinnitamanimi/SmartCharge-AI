@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Cpu, ChevronDown, ChevronUp, BookOpen, Layers, Zap } from 'lucide-react';
+import { PAPER_BENCHMARKS } from '../../services/mlChargingPredictor';
 
 export const MLArchitectureNotice: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -15,9 +16,11 @@ export const MLArchitectureNotice: React.FC = () => {
             <Cpu className="w-4 h-4" />
           </div>
           <div>
-            <span className="font-semibold text-cyan-300">ML Integration Ready Architecture</span>
+            <span className="font-semibold text-cyan-300">
+              ML-Ready Architecture (RF &amp; XGBoost Adapter • Fallback Mode Active)
+            </span>
             <span className="ml-2 text-slate-400 hidden sm:inline">
-              Based on IEEE ICIMA-2026 Research: &quot;Smart EV Charging Scheduler using Machine Learning&quot;
+              Based on IEEE Research: &quot;{PAPER_BENCHMARKS.paperTitle}&quot;
             </span>
           </div>
         </div>
@@ -30,37 +33,40 @@ export const MLArchitectureNotice: React.FC = () => {
       {isOpen && (
         <div className="p-4 pt-1 border-t border-cyan-500/10 text-slate-300 space-y-3">
           <p className="leading-relaxed">
-            <strong className="text-white">Research Grounding:</strong> Web-based implementation and software simulation
-            inspired by the research architecture published in the <em>8th International Conference on Inventive Material Science and Applications (ICIMA-2026)</em>.
+            <strong className="text-white">Research Grounding &amp; Model Honesty:</strong> Implements the
+            12-step charging scheduler, Peak (4 PM–9 PM) to Off-Peak (12 AM–6 AM) load shifting, ±2-hour
+            rescheduling, and 12+ engineered features from <em>&quot;{PAPER_BENCHMARKS.paperTitle}&quot;</em>.
+            Because trained Palo Alto Random Forest / XGBoost binary weights are not bundled in the browser,
+            live predictions run via a <strong className="text-amber-300">transparent physics-informed fallback engine</strong> until an external inference API is connected.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
             <div className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800">
               <div className="flex items-center gap-1.5 text-cyan-400 font-semibold mb-1">
                 <Layers className="w-3.5 h-3.5" />
-                <span>Multi-Objective Scoring</span>
+                <span>Feature Engineering Pipeline</span>
               </div>
               <p className="text-slate-400 text-[11px]">
-                Deterministic weighted optimization synthesizing battery SOC, dynamic electricity tariffs, grid load profiles, and renewable generation ratios.
+                Synthesizes station group, energy rate, duration, temperature thermal deviation, day/month/weekend flags, cyclical hour sin/cos, session overlap, and daily session counts.
               </p>
             </div>
 
             <div className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800">
               <div className="flex items-center gap-1.5 text-emerald-400 font-semibold mb-1">
                 <Zap className="w-3.5 h-3.5" />
-                <span>Software CC-CV Simulation</span>
+                <span>Published Paper Benchmarks</span>
               </div>
               <p className="text-slate-400 text-[11px]">
-                Simulates real-world lithium-ion battery electrochemistry with constant current transition into constant voltage saturation.
+                Reference only (Palo Alto dataset): RF usage acc {PAPER_BENCHMARKS.randomForest.stationUsageAccuracyPct}% (R² {PAPER_BENCHMARKS.randomForest.energyConsumptionR2}), XGBoost usage acc {PAPER_BENCHMARKS.xgboost.stationUsageAccuracyPct}% (R² {PAPER_BENCHMARKS.xgboost.energyConsumptionR2}).
               </p>
             </div>
 
             <div className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800">
               <div className="flex items-center gap-1.5 text-amber-400 font-semibold mb-1">
                 <BookOpen className="w-3.5 h-3.5" />
-                <span>Model Plug-in Interface</span>
+                <span>Trained Model Plug-in API</span>
               </div>
               <p className="text-slate-400 text-[11px]">
-                Current implementation uses a transparent smart scheduling engine. A trained ML model can be connected through the prediction API without changing the user interface.
+                Configure <code className="text-cyan-300">VITE_ML_INFERENCE_URL</code> or test a live FastAPI/ONNX endpoint directly inside the Smart Scheduler to swap fallback heuristics for trained RF/XGBoost inference.
               </p>
             </div>
           </div>
@@ -69,3 +75,4 @@ export const MLArchitectureNotice: React.FC = () => {
     </div>
   );
 };
+

@@ -132,6 +132,88 @@ export interface RecommendationBreakdown {
   reason: string;
 }
 
+export type LocationGroup =
+  | 'Commercial CBD'
+  | 'IT Corridor'
+  | 'Transit & Airport'
+  | 'Residential & Retail'
+  | 'Highway & EcoHub';
+
+export type MLModelType = 'random_forest' | 'xgboost';
+export type MLExecutionMode = 'heuristic_fallback' | 'trained_api_connected';
+export type PeriodClassification = 'PEAK (4 PM–9 PM)' | 'OFF-PEAK (12 AM–6 AM)' | 'STANDARD';
+
+export interface RawChargingFeatures {
+  stationId: string;
+  stationName: string;
+  locationGroup: LocationGroup;
+  requestedEnergyKwh: number;
+  chargingDurationHours: number;
+  temperatureC: number;
+  energyRatePerKwh: number;
+  dayOfWeek: number; // 0 (Sun) - 6 (Sat)
+  month: number; // 1 - 12
+  isWeekend: boolean;
+  startHour: number;
+  endHour: number;
+  sessionOverlap: number;
+  dailyStationSessions: number;
+  totalSlots: number;
+  stationPowerKw: number;
+}
+
+export interface EngineeredFeatures {
+  hourSin: number;
+  hourCos: number;
+  tempDeviationFromOptimalC: number;
+  thermalLossFactor: number;
+  occupancyPressureRatio: number;
+  isPeakWindow: boolean;
+  isOffPeakWindow: boolean;
+  peakSessionPressure: number;
+  effectiveRatePerKw: number;
+}
+
+export interface MLPredictionResult {
+  modelMode: MLExecutionMode;
+  selectedModel: MLModelType;
+  modelLabel: string;
+  predictedStationUsagePct: number;
+  predictedUsageLevel: 'Low' | 'Moderate' | 'High';
+  predictedEnergyKwh: number;
+  rawFeatures: RawChargingFeatures;
+  engineeredFeatures: EngineeredFeatures;
+  rfFallbackEstimate: {
+    usagePct: number;
+    energyKwh: number;
+  };
+  xgbFallbackEstimate: {
+    usagePct: number;
+    energyKwh: number;
+  };
+  disclaimer: string;
+}
+
+export interface StationLoadBalanceItem {
+  stationId: string;
+  stationName: string;
+  locationGroup: LocationGroup;
+  availableSlots: number;
+  totalSlots: number;
+  chargingPower: number;
+  distanceKm?: number;
+  currentOccupancyPct: number;
+  predictedUsagePct: number;
+  assignedSharePct: number;
+  recommendedForBalancing: boolean;
+}
+
+export type ReschedulingStage =
+  | 'Original Slot Accepted'
+  | 'Shifted within ±2-Hour Window'
+  | 'Shifted to Off-Peak Period (12 AM–6 AM)'
+  | 'Balanced to Optimal Low-Stress Window';
+
 export interface SmartScheduleSlot {
   hour: number;
   timeString: string;
@@ -143,6 +225,48 @@ export interface SmartScheduleSlot {
   score: number;
   isRecommended: boolean;
   urgencyBoost: number;
+  // Research paper extensions (optional for backwards compatibility)
+  periodClassification?: PeriodClassification;
+  predictedStationUsagePct?: number;
+  predictedEnergyKwh?: number;
+  estimatedGridDemandMw?: number;
+  beforeSchedulingLoadMw?: number;
+  afterSchedulingLoadMw?: number;
+  exceedsPeakThreshold?: boolean;
+  withinTwoHourWindow?: boolean;
+  recommendedStatus?:
+    | 'Recommended'
+    | '±2h Candidate'
+    | 'Off-Peak Optimal'
+    | 'Peak Threshold Exceeded'
+    | 'Available';
+}
+
+export interface ScheduleResearchSummary {
+  requestedStartHour: number;
+  requestedStartTime: string;
+  peakThresholdMw: number;
+  originalSlotGridDemandMw: number;
+  exceededPeakThreshold: boolean;
+  reschedulingStage: ReschedulingStage;
+  reschedulingReason: string;
+  beforePeakMw: number;
+  afterPeakMw: number;
+  peakLoadReductionMw: number;
+  peakLoadReductionPct: number;
+  offPeakEnergySharePct: number;
+  mlPrediction: MLPredictionResult;
+  stationLoadBalancing: StationLoadBalanceItem[];
+  nearbyAlternativeStation?: {
+    stationId: string;
+    stationName: string;
+    locationGroup: LocationGroup;
+    availableSlots: number;
+    predictedUsagePct: number;
+    chargingPower: number;
+    distanceKm?: number;
+    reason: string;
+  };
 }
 
 export interface GeneratedSchedule {
@@ -162,4 +286,6 @@ export interface GeneratedSchedule {
     estimatedCost: number;
     gridCondition: string;
   };
+  researchSummary?: ScheduleResearchSummary;
 }
+
