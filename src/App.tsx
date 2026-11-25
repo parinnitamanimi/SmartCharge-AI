@@ -17,7 +17,6 @@ import { SmartSchedulerPage } from './pages/user/SmartSchedulerPage';
 import { CostCalculatorPage } from './pages/user/CostCalculatorPage';
 import { BookingsPage } from './pages/user/BookingsPage';
 import { ChargingSimulationPage } from './pages/user/ChargingSimulationPage';
-import { ChargingHistoryPage } from './pages/user/ChargingHistoryPage';
 import { GridAnalyticsPage } from './pages/user/GridAnalyticsPage';
 import { NotificationsPage } from './pages/user/NotificationsPage';
 import { ProfilePage } from './pages/user/ProfilePage';
@@ -127,8 +126,6 @@ const AppContent: React.FC = () => {
         return <BookingsPage onNavigate={navigate} />;
       case '/charging':
         return <ChargingSimulationPage />;
-      case '/history':
-        return <ChargingHistoryPage onNavigate={navigate} />;
       case '/grid-analytics':
         return <GridAnalyticsPage />;
       case '/notifications':

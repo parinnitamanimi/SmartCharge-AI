@@ -6,7 +6,6 @@ import {
   CalendarClock,
   CalendarCheck,
   Zap,
-  History,
   Shield,
   Users,
   Activity,
@@ -34,7 +33,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     onClose();
   };
 
-  // The 7 exact User Experience items in required order
+  // User Experience navigation items
   const userNavItems = [
     { label: 'Dashboard', icon: LayoutDashboard, route: '/dashboard' },
     { label: 'My EV', icon: BatteryCharging, route: '/ev-profile' },
@@ -52,7 +51,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
       route: '/charging',
       badge: 'CC-CV',
     },
-    { label: 'Charging History', icon: History, route: '/history' },
   ];
 
   const adminNavItems = [
@@ -88,7 +86,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <p className="text-[11px] text-slate-400 font-medium">Intelligent EV Charging</p>
           </div>
 
-          {/* User Experience Navigation (Exact 7 items in order) */}
+          {/* User Experience Navigation */}
           <div>
             <div className="px-3 mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
               User Experience

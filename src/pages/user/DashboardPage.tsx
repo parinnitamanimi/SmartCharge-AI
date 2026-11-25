@@ -14,7 +14,6 @@ import {
   CalendarCheck,
   ChevronRight,
   Shield,
-  History,
   Info,
 } from 'lucide-react';
 import {
@@ -32,7 +31,7 @@ import {
 import { collection, query, where, getDocs, limit } from 'firebase/firestore';
 import { db } from '../../services/firebase';
 import { useAuth } from '../../context/AuthContext';
-import { ChargingStation, Booking, ChargingSession, GridHourRecord } from '../../types';
+import { ChargingStation, Booking, GridHourRecord } from '../../types';
 import { rankStationsByRecommendation } from '../../services/recommendationEngine';
 import { generateChargingSchedule } from '../../services/smartScheduler';
 import { INITIAL_DEMO_STATIONS, INITIAL_GRID_24H_DATA } from '../../services/demoData';
@@ -47,7 +46,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
   const [stations, setStations] = useState<ChargingStation[]>([]);
   const [gridData, setGridData] = useState<GridHourRecord[]>([]);
   const [nextBooking, setNextBooking] = useState<Booking | null>(null);
-  const [recentSessions, setRecentSessions] = useState<ChargingSession[]>([]);
   const [loading, setLoading] = useState(true);
 
   // User location for recommendation engine
@@ -111,15 +109,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
             } else {
               setNextBooking(null);
             }
-
-            const sessionsSnap = await getDocs(
-              query(
-                collection(db, 'chargingSessions'),
-                where('userId', '==', currentUser.uid),
-                limit(4)
-              )
-            );
-            setRecentSessions(sessionsSnap.docs.map((d) => d.data() as ChargingSession));
           } catch (fetchErr) {
             console.warn('Note loading user specific telemetry:', fetchErr);
           }
@@ -655,10 +644,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
         </div>
       </div>
 
-      {/* 6. UPCOMING BOOKING & 7. RECENT CHARGING HISTORY */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* UPCOMING BOOKING */}
-        <div className="lg:col-span-5 glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4">
+      {/* 6. UPCOMING BOOKING */}
+      <div className="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-slate-800">
             <div className="flex items-center gap-2">
               <CalendarCheck className="w-4 h-4 text-emerald-400" />
@@ -710,65 +697,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
               </button>
             </div>
           )}
-        </div>
-
-        {/* RECENT CHARGING HISTORY */}
-        <div className="lg:col-span-7 glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4">
-          <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-            <div className="flex items-center gap-2">
-              <History className="w-4 h-4 text-purple-400" />
-              <h3 className="text-sm font-bold text-white uppercase tracking-wider">Recent Charging History</h3>
-            </div>
-            <button
-              onClick={() => onNavigate('/history')}
-              className="text-xs text-cyan-400 hover:text-cyan-300 transition-colors font-medium"
-            >
-              View Full History →
-            </button>
-          </div>
-
-          {recentSessions.length > 0 ? (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-800 text-slate-400 font-semibold uppercase text-[10px]">
-                  <tr>
-                    <th className="pb-2">Date</th>
-                    <th className="pb-2">Station</th>
-                    <th className="pb-2">Energy</th>
-                    <th className="pb-2">Charger Type</th>
-                    <th className="pb-2 text-right">Cost</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-800/60 font-mono text-slate-300">
-                  {recentSessions.map((s) => (
-                    <tr key={s.sessionId} className="hover:bg-slate-900/40">
-                      <td className="py-2.5 text-slate-400 font-mono text-[11px]">
-                        {new Date(s.startTime).toLocaleDateString([], {
-                          month: 'short',
-                          day: 'numeric',
-                        })}
-                      </td>
-                      <td className="py-2.5 font-sans font-medium text-white">{s.stationName}</td>
-                      <td className="py-2.5 text-cyan-300">{s.energyConsumed} kWh</td>
-                      <td className="py-2.5 text-slate-400">{s.chargerType}</td>
-                      <td className="py-2.5 text-white font-bold text-right">₹{s.cost}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            <div className="p-6 rounded-xl bg-slate-900/40 border border-slate-800/80 text-center space-y-3">
-              <p className="text-xs text-slate-400">No charging history available</p>
-              <button
-                onClick={() => onNavigate('/history')}
-                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-semibold"
-              >
-                View Full History
-              </button>
-            </div>
-          )}
-        </div>
       </div>
     </div>
   );
