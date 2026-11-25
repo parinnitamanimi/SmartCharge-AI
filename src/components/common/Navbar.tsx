@@ -175,10 +175,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-extrabold text-base tracking-tight text-white">SmartCharge</span>
-              <span className="text-xs px-1.5 py-0.5 font-bold uppercase rounded bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
-                AI
-              </span>
+              <span className="font-extrabold text-base tracking-tight text-white">ChargeEase</span>
             </div>
             <p className="text-[10px] text-slate-400 hidden sm:block tracking-wide">
               Intelligent Charging • Smarter Energy

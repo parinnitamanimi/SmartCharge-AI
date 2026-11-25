@@ -75,7 +75,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
                 <Zap className="w-5 h-5 text-cyan-400 fill-cyan-400" />
               </div>
             </div>
-            <span className="text-2xl font-extrabold text-white tracking-tight">SmartCharge AI</span>
+            <span className="text-2xl font-extrabold text-white tracking-tight">ChargeEase</span>
           </div>
           <h2 className="text-xl font-bold text-white tracking-tight">Welcome Back</h2>
           <p className="text-xs text-slate-400">

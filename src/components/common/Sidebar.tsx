@@ -83,8 +83,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {/* Sidebar Brand Header */}
           <div className="px-3 pt-1 pb-3 border-b border-slate-900">
             <div className="font-extrabold text-sm tracking-tight text-white flex items-center gap-1.5">
-              <span>SMARTCHARGE</span>
-              <span className="text-cyan-400">AI</span>
+              <span>CHARGEEASE</span>
             </div>
             <p className="text-[11px] text-slate-400 font-medium">Intelligent EV Charging</p>
           </div>
@@ -174,7 +173,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="pt-4 pb-1 border-t border-slate-900">
           <div className="px-3 py-2 rounded-xl bg-slate-900/40 border border-slate-900 text-[10px] text-slate-400 leading-relaxed">
             <span className="font-semibold text-slate-300 block mb-0.5">Research Basis</span>
-            SmartCharge AI is inspired by the smart EV charging and scheduling concepts discussed in the IEEE ICIMA-2026 base paper.
+            ChargeEase is inspired by the smart EV charging and scheduling concepts discussed in the IEEE ICIMA-2026 base paper.
           </div>
         </div>
       </aside>

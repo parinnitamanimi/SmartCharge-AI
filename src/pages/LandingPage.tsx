@@ -30,7 +30,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
             </div>
           </div>
           <div>
-            <span className="font-extrabold text-lg text-white">SmartCharge AI</span>
+            <span className="font-extrabold text-lg text-white">ChargeEase</span>
             <span className="ml-2 text-[10px] px-2 py-0.5 rounded-full font-bold uppercase bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
               ICIMA-2026
             </span>
@@ -188,7 +188,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
 
       {/* Footer */}
       <footer className="border-t border-slate-900 bg-slate-950 py-8 px-6 lg:px-12 text-center text-xs text-slate-500">
-        <p>SmartCharge AI • Computer Science &amp; AI-ML Final Year Capstone Project</p>
+        <p>ChargeEase • Computer Science &amp; AI-ML Final Year Capstone Project</p>
         <p className="mt-1 text-slate-600">
           Supervised learning &amp; multi-objective optimization for grid stability and sustainable mobility.
         </p>

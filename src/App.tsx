@@ -62,7 +62,7 @@ const AppContent: React.FC = () => {
           <span className="text-slate-950 font-bold font-mono">EV</span>
         </div>
         <p className="text-xs font-mono tracking-wider text-cyan-400">
-          INITIALIZING SMARTCHARGE AI TELEMETRY...
+          INITIALIZING CHARGEEASE TELEMETRY...
         </p>
       </div>
     );
